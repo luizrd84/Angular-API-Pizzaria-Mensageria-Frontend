@@ -1,0 +1,126 @@
+.banner {
+  width: 100%;
+  height: clamp(120px, 22vw, 250px);   
+  max-height: 40vh;     
+
+  background: #000;    
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;  
+}
+
+.container {
+  max-width: 1400px; 
+  margin: 0 auto;   
+  padding: 0 16px;   
+}
+
+.conteudo {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.conteudo h1 {    
+    margin-bottom: 16px;
+    color: #5c5c5c;
+    
+    font-size: clamp(1.8rem, 3vw, 3rem);    
+}
+
+/* 70% */
+.produtos {
+  width: 70%;
+}
+
+/* 30% */
+.carrinho-wrapper {
+  width: 30%;
+}
+
+
+.carrinho-wrapper {
+  position: sticky;
+  top: 20px;
+  align-self: flex-start;
+}
+
+
+/* Produtos */
+.item {
+  background: #fafafa;
+  padding: 20px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+
+
+
+
+
+.produtos-grid-pizzas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.produtos-grid-bebidas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* Responsivo */
+@media (max-width: 1024px) {
+  .produtos-grid-pizzas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .produtos-grid-pizzas {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* 📱 Responsivo */
+@media (max-width: 768px) {
+
+  
+
+  .conteudo {
+    flex-direction: column;
+  }
+
+  .produtos-grid-bebidas {
+    grid-template-columns: 1fr;
+  }
+
+  .produtos,
+  .carrinho-wrapper {
+    width: 100%;
+  }
+
+  .carrinho-wrapper {
+    position: relative; /* remove sticky */
+    top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner {
+    height: 90px; 
+  }
+}
+

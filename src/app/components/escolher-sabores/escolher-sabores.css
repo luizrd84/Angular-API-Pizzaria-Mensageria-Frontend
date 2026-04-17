@@ -1,0 +1,208 @@
+.escolher-sabores-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 1000;
+}
+
+/* MODAL */
+.modal {
+  position: relative;
+
+  background: #fff;
+  border-radius: 16px;
+
+  width: 520px;
+  height: 90vh; /* altura fixa relativa à tela */
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden; /* mantém borda */
+}
+
+/* SCROLL INTERNO BONITO */
+.modal::after {
+  content: "";
+}
+
+
+/* BOTÃO FECHAR */
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  background: #f1f1f1;
+  border: none;
+  border-radius: 50%;
+
+  width: 32px;
+  height: 32px;
+
+  font-size: 18px;
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.close-btn:hover {
+  background: #ddd;
+}
+
+/* TEXTO */
+h1 {
+  margin: 0;
+  margin-top: 1rem;
+  text-align: center;
+  padding-right: 40px; /* evita sobrepor com botão fechar */
+}
+
+.header p {
+    text-align: center;
+    margin-top: .5rem;
+    margin-bottom: .5rem;
+}
+
+.contador {
+  color: #666;
+  font-size: 14px;
+}
+
+/* CHIPS (sabores escolhidos) */
+.sabores-escolhidos {
+  padding: 0 20px 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  background: #f3f3f3;
+  padding: 6px 10px;
+  border-radius: 20px;
+
+  font-size: 14px;
+}
+
+.chip button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* LISTA DE SABORES (GRID lado a lado) */
+.lista-sabores {
+  flex: 1;
+  overflow-y: auto;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 220px));
+  justify-content: center; 
+
+  gap: 10px;
+  padding: 10px 20px; 
+
+   
+   align-content: start;
+}
+
+/* ITEM */
+.sabor-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: #fafafa;
+  padding: 10px;
+  border-radius: 8px;
+
+  border: 1px solid #eee;
+
+  height: fit-content;
+}
+
+/* BOTÃO */
+.sabor-item button {
+  background: #ff6600;
+  color: white;
+  border: none;
+  border-radius: 6px;
+
+  padding: 5px 10px;
+  cursor: pointer;
+
+  font-size: 12px;
+}
+
+.sabor-item button:hover {
+  background: #e65c00;
+}
+
+/* RODAPÉ FIXO */
+.footer {
+  padding: 15px 20px;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: center;
+}
+
+/* FINALIZAR */
+.finalizar-btn {
+  margin-top: 10px;
+  padding: 12px 32px;
+
+  background: green;
+  color: white;
+  border: none;
+  border-radius: 10px;
+
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.finalizar-btn:hover {
+  background: #0a8a0a;
+}
+
+/* SCROLL BONITO */
+.lista-sabores::-webkit-scrollbar {
+  width: 6px;
+}
+
+.lista-sabores::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  .modal {
+    width: 95%;
+    height: 95vh;
+    padding: 16px;
+  }
+
+  h1 {
+    margin-top: 0.2rem;
+    font-size: 18px;
+  }
+
+  .lista-sabores {
+    grid-template-columns: 1fr; /* 1 por linha */
+  }
+}

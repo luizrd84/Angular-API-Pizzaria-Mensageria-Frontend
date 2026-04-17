@@ -1,0 +1,160 @@
+.carrinho-container {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 16px;
+
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Título */
+.titulo {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+/* Vazio */
+.carrinho-vazio {
+  text-align: center;
+  color: #777;
+  margin-bottom: 15px;
+}
+
+.carrinho-vazio img {
+  width: 120px;
+  margin-bottom: 10px;
+  filter: contrast(0.5) brightness(2.5);
+}
+
+/* Lista */
+.lista-itens {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+/* Item */
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  background: #f7f7f7;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.item-pizza {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-pizza .item-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.item-pizza .sabores {
+  margin-top: 4px;  
+}
+
+.item-pizza .sabores p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+
+.tag-sabor {
+  background: #eee;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-right: 5px;
+}
+
+/* Info */
+.info {
+  display: flex;
+  gap: 6px;
+}
+
+.quantidade {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Ações */
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.nome {
+  white-space: normal;
+}
+
+.preco {
+  font-weight: bold;
+  color: #2e7d32;
+  white-space: nowrap;
+}
+
+.controle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Botões */
+.controle button {
+  border: none;
+  background: #ddd;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  margin: 1px;
+  cursor: pointer;
+}
+
+.controle button:hover {
+  background: #ccc;
+}
+
+.valor-pedido {
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+  margin-bottom: 7px;
+}
+
+
+/* Rodapé */
+.continuar-pedido {
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+.details_btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border: none;
+  background: #28a745;
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.details_btn:hover {
+  background: #218838;
+}

@@ -1,0 +1,111 @@
+<app-message-modal #modal></app-message-modal>
+
+@if(mostrarModalEscolhaSabores) {
+    <app-escolher-sabores
+        (fecharModal)="fecharEscolhaSabores()"        
+        [saboresEscolhidos]="saboresEscolhidos"
+        (confirmarSabores)="receberSaboresEscolhidos($event)"      
+        [maximoSabores]="quantidadeSaboresPizzaSelecionada"    
+        [listaSabores]="saboresPizzas()"      
+        (alertaSaboresExcedidos)="onAlertaEscolhaSaboresExcedido($event)"
+    ></app-escolher-sabores>
+}
+
+
+<!-- vou usar isso depois - ao salvar o pedido salvar o cookie e permitir ver no acompanhamento de pedidos -->
+<!-- <button (click)="salvarCookie()">Salvar Cookie</button>
+<button (click)="carregarCookie()">Ler Cookie</button>
+<button (click)="limparCookie()">Limpar Cookie</button>
+<button (click)="carregarPedidos()">Carregar Pedidos salvos no cookie</button> -->
+
+
+
+<div class="banner">
+
+    <img src="https://res.cloudinary.com/dv015iiyo/image/upload/v1775755259/Pizzaria_Banner2_wfbqe1.jpg" alt="banner">
+
+</div>
+
+<div class="container">
+    <div class="conteudo">
+
+        <!-- ESQUERDA -->
+        <div class="produtos">
+        <!-- sua lista de produtos -->
+        <h1>Pizzas</h1>
+        
+        <div class="produtos-grid-pizzas">
+ 
+
+                @for (item of produtosPizzas(); track item.id; let i = $index) { 
+                    <app-card-pizza
+                        (abrirSabores)="abrirEscolhaSabores($event)"
+                        [nome]="item.nome"
+                        [id]="item.id"      
+                        [imagem]="item.imagem"         
+                        [valor]="item.valor"
+                        [quantidadeSabores]="item.quantidadeSabores"
+                    >                        
+                    > </app-card-pizza>                                    
+                } @empty {
+                    <p>Carregando Pizzas...</p>
+                }
+
+            </div>  
+
+            <h1>Bebidas</h1>
+
+            <div class="produtos-grid-bebidas">
+
+                @for (item of produtosDemais(); track item.id;  let i = $index ) {
+
+                    <app-card-bebidas                        
+                        [id]="item.id"
+                        [nome]="item.nome"
+                        [imagem]="item.imagem"
+                        [valor]="item.valor"
+                        (cliqueAdicionarAoCarrinho)="tratarCliqueCardBebidas($event)"
+                    > </app-card-bebidas>
+                                    
+                }
+
+                
+
+            </div>  
+            
+
+        </div>
+        
+
+        <!-- DIREITA -->
+        <div class="carrinho-wrapper">
+        <app-carrinho-compras
+            [carrinhoComprasPizzas]="carrinhoPizzas"
+            [carrinhoComprasDemais]="carrinhoDemais"
+            (aumentar)="aumentarQuantidadeBebidas($event)"
+            (diminuir)="diminuirQuantidadeBebidas($event)"
+            (excluirPizza)="excluirPizzaDoCarrinho($event)"
+            [valorTotal]="valorTotal"
+            (abrirModalFinalizarPedido)="mostrarPainelPagamentoFunc()"
+        ></app-carrinho-compras>
+
+        </div>
+
+    </div>
+  </div>
+
+@if(mostrarPainelPagamento) {
+  <app-finalizar-pedido
+    (fecharModalFinalizarPedido)="onfecharModalFinalizarPedido($event)"
+    [carrinhoPizzas]="carrinhoPizzas"
+    [carrinhoDemais]="carrinhoDemais"
+    [valorProdutos]="valorTotal"
+    (emitirAlerta)="onAlertasFinalizarPedido($event)"
+  ></app-finalizar-pedido>
+}
+
+
+
+
+
+

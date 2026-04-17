@@ -1,0 +1,94 @@
+/* CARD */
+.card-produto {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+  padding: 10px;
+  gap: 10px;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-produto:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* INFO (esquerda) */
+.card-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  flex: 1;
+}
+
+/* Nome */
+.nome {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+/* Preço */
+.preco {
+  font-size: 15px;
+  font-weight: bold;
+  color: #2e7d32;
+  margin-bottom: 8px;
+}
+
+/* Botão */
+.add-btn {
+  align-self: flex-start;
+
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+
+  background: #28a745;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: #218838;
+}
+
+/* IMAGEM (direita) */
+.imagem-wrapper {
+  padding: 5px;
+}
+
+.imagem-wrapper img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+
+  border-radius: 10px;
+}
+
+
+
+/* .add-btn {
+    margin-top: 10px;
+    padding: 8px;
+    background: #2e7d32;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.add-btn:hover {
+    background: #27642a;
+} */

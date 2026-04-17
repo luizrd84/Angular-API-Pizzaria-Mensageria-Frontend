@@ -1,0 +1,314 @@
+<div class="overlay">
+  <div class="painel">
+    <div class="conteudo-flex">
+      <div class="lado-esquerdo">
+        <h1 class="titulo">Finalizar Pedido</h1>
+
+        <!-- ETAPA 1 -->
+        @if (mostrarPainel1EntregaOuRetirada) {
+          <div class="card">
+            <p class="pergunta">Você deseja retirar o pedido ou recebê-lo em casa?</p>
+
+            <div class="opcoes">
+
+              <label class="opcao-radio">
+                <input type="radio" name="entrega" [(ngModel)]="tipoEntrega" value="retirada">
+                <div class="opcao-conteudo">
+                  <span class="icone">🏪</span>
+                  <span>Retirar</span>
+                </div>
+              </label>
+
+              <label class="opcao-radio">
+                <input type="radio" name="entrega" [(ngModel)]="tipoEntrega" value="endereco">
+                <div class="opcao-conteudo">
+                  <span class="icone">🏠</span>
+                  <span>Entrega</span>
+                </div>
+              </label>
+
+            </div>
+
+            <button class="btn" (click)="selecionarTipoEntrega()"> Continuar </button>
+            <button class="btn" (click)="onfecharModalFinalizarPedido('cancelar')"> Cancelar </button>
+          </div>
+        }
+
+        <!-- ETAPA 2 -->
+        @if(mostrarPainel2Frete) {
+          <div class="card">
+            <p class="pergunta">Informe seu endereço para cálculo do frete:</p>
+
+            <input class="input" type="text" placeholder="CEP" 
+              [(ngModel)]="cep"
+              maxlength="9"
+              (input)="formatarCep()"
+              (keydown)="bloquearLetras($event)"
+            >
+            <input class="input" type="text" placeholder="Endereço" [(ngModel)]="endereco">
+
+            <p class="resumo frete">Frete: {{valorFrete | currency:'BRL'}}</p>     
+
+            @if(valorFrete == 0) {
+                <button class="btn" (click)="calcularFrete()">Calcular Frete</button>
+            }
+                   
+            @if(valorFrete == 0) {
+                <button class="btn" (click)="voltarEtapa1()"> Voltar </button>
+            }
+            
+          </div>
+        }
+
+        <!-- ETAPA 3 -->
+        @if(mostrarPainel3DadosPessoais) {
+          <div class="card">
+            <p class="pergunta">Informe seus dados:</p>
+
+            <input class="input" type="text" placeholder="Nome" [(ngModel)]="nome">
+            <input class="input" type="text" placeholder="Telefone" 
+              [(ngModel)]="telefone"
+              maxlength="14"
+              (input)="formatarTelefone()"
+              (keydown)="bloquearLetrasTelefone($event)"
+            >
+            <button class="btn" (click)="validarDadosPessoais()">Continuar</button>
+            <button class="btn" (click)="voltarEtapa1()"> Voltar </button>
+          </div>
+        }
+
+        <!-- ETAPA 4 -->
+        @if(mostrarPainel4PagarAgoraOuRetirada) {
+          <div class="card">
+            <p class="pergunta">Você deseja pagar agora ou na entrega/retirada?</p>
+
+            <div class="opcoes">
+              <button class="opcao-btn" (click)="escolherPagamentoAtoOuRetirada('PAGAMENTO-ANTECIPADO')">
+                💳 Pagar Agora
+              </button>
+
+              <button class="opcao-btn" (click)="escolherPagamentoAtoOuRetirada('PAGAMENTO-RETIRADA')">
+                💰 Na Entrega
+              </button>          
+            </div>
+
+            <button class="btn" (click)="voltarEtapa1()"> Voltar </button>
+          </div>
+        }
+
+        <!-- ETAPA 5 -->
+        @if(mostrarPainel5PagarAgoraCartaoOuPix) {
+          <div class="card">
+            <p class="pergunta">Como deseja pagar?</p>
+
+            <div class="opcoes">
+              <button class="opcao-btn" (click)="escolherPagamentoAgora('cartao')">
+                💳 Cartão
+              </button>
+
+              <button class="opcao-btn" (click)="escolherPagamentoAgora('pix')">
+                ⚡ PIX
+              </button>          
+            </div>
+
+            <button class="btn" (click)="voltarEtapa4()"> Voltar </button>
+          </div>
+        }
+
+        <!-- ETAPA 6 -->
+        @if(mostrarPainel6PagarCartao) {
+          <div class="card">
+            <p class="pergunta">Cartão de crédito</p>
+
+            <input class="input" type="text" placeholder="Número do cartão"
+              [(ngModel)]="numeroCartao"
+              (input)="formatarCartao()"
+              maxlength="19"
+            >
+            <p class="resumo total">Valor: {{valorTotal | currency:'BRL'}}</p>    
+
+            <button class="btn" (click)="confirmarPagamentoAgoraCartao()" [disabled]="isLoading">
+              @if(!isLoading) {
+                Confirmar Pagamento
+              } @else {
+                <span class="spinner-btn"></span>
+                Processando...
+              }
+            </button>
+
+            <button class="btn" (click)="voltarEtapa4()"> Voltar </button>
+          </div>
+        }
+
+        <!-- ETAPA 7 -->
+        @if (mostrarPainel7PagarPix) {
+          <div class="card centralizado">
+            <p class="pergunta">Pagamento via PIX</p>
+            <p class="pergunta">Por favor, faça o pagamento, fazendo a leitura do QRCode abaixo</p>
+
+            <img class="qrcode"
+              src="https://res.cloudinary.com/dv015iiyo/image/upload/v1776175588/QRCode_s0j1xz.png">
+
+            <p class="resumo total">Valor: {{valorTotal | currency:'BRL'}}</p>          
+            
+            <button class="btn" (click)="confirmarPagamentoAgoraPix()" [disabled]="isLoading">
+              @if(!isLoading) {
+                Confirmar Pagamento
+              } @else {
+                <span class="spinner-btn"></span>
+                Processando...
+              }
+            </button>
+
+            <button class="btn" (click)="voltarEtapa4()"> Voltar </button>
+          </div>
+        }
+
+        <!-- ETAPA 8 -->
+        @if (mostrarPainel8FormaPagamentoRetirada) {
+          <div class="card">
+            <p class="pergunta">Como deseja pagar? Aceitamos as seguintes formas de pagamento:</p>
+
+            <div class="opcoes coluna">
+
+              <label class="opcao-radio">
+                <input type="radio" name="pagamento" [(ngModel)]="formaPagamentoRetirada" value="DINHEIRO">
+                <div class="opcao-conteudo">💵 Dinheiro</div>
+              </label>
+
+              <label class="opcao-radio">
+                <input type="radio" name="pagamento" [(ngModel)]="formaPagamentoRetirada" value="CARTAO-CREDITO">
+                <div class="opcao-conteudo">💳 Crédito</div>
+              </label>
+
+              <label class="opcao-radio">
+                <input type="radio" name="pagamento" [(ngModel)]="formaPagamentoRetirada" value="CARTAO-DEBITO">
+                <div class="opcao-conteudo">💳 Débito</div>
+              </label>
+
+              <label class="opcao-radio">
+                <input type="radio" name="pagamento" [(ngModel)]="formaPagamentoRetirada" value="PIX">
+                <div class="opcao-conteudo">⚡ PIX</div>
+              </label>
+
+            </div>
+
+            <button class="btn" (click)="escolherFormaPagamentoNaRetirada(formaPagamentoRetirada)" [disabled]="isLoading">
+              @if(!isLoading) {
+                Finalizar Pedido
+              } @else {
+                <span class="spinner-btn"></span>
+                Processando...
+              }
+            </button>
+
+
+            <button class="btn" (click)="voltarEtapa4()"> Voltar </button>
+          </div>
+        }
+
+        <!-- SUCESSO -->
+        @if(mostrarPainel9PedidoRealizadoSemPagamento) {
+          <div class="card centralizado">
+            <p class="sucesso">✅ Pedido finalizado!</p>        
+            <p class="resumo">Agradecemos a preferência! Acompanhe o status do seu pedido na pagina de acompanhamento.</p> 
+            <p class="resumo">Você também receberá notificações sobre o andamento do seu pedido em seu telefone.</p>
+            
+            <button class="btn" (click)="onfecharModalFinalizarPedido('ok')"> OK </button>
+          </div>          
+        }
+
+        @if(mostrarPainel10PagamentoEfetuado) {
+          <div class="card centralizado">
+            <p class="sucesso">✅ Pagamento aprovado!</p>
+            <p class="resumo">Pedido finalizado com sucesso.</p>         
+            <p class="resumo">Agradecemos a preferência! Acompanhe o status do seu pedido na pagina de acompanhamento.</p> 
+            <p class="resumo">Você também receberá notificações sobre o andamento do seu pedido em seu telefone.</p>
+          
+            <button class="btn" (click)="onfecharModalFinalizarPedido('ok')"> OK </button>
+          </div>          
+        }
+
+        @if(mostrarPainel11ErroPedido) {
+          <div class="card centralizado">
+            <p class="erro">❌ Erro ao registrar o pedido</p>        
+            <p class="resumo"> Pedido não finalizado.</p>
+            <p class="resumo">Volte e tente novamente.</p> 
+
+            <button class="btn" (click)="onfecharModalFinalizarPedido('erro')"> OK </button>
+          </div>          
+        }
+      </div>
+
+
+
+
+
+      <div class="lado-direito">
+
+        <div class="container-direito"> 
+
+          <h1 class="titulo">Itens do seu pedido:</h1>
+          <div class="lista-itens">
+          
+            @for (item of carrinhoPizzas; track item.id) {
+              <div class="item item-pizza">
+
+                <!-- TOPO -->
+                <div class="item-topo">
+                  <div class="info">
+                      <span class="quantidade">1x</span>
+                      <span class="nome">{{item.nome}}</span>
+                  </div>
+
+                  <div class="acoes">
+                      <span class="preco">{{item.valor | currency:'BRL' }}</span>                        
+                  </div>
+                </div>
+
+                <!-- SABORES -->
+                <div class="sabores">
+                  @if(item.sabores.length === 1) {
+                      <p>Sabor:</p>                    
+                  } @else {
+                      <p>Sabores:</p>                    
+                  }      
+                  <div class="lista-sabores">
+                    @for(sabor of item.sabores; track sabor.id) {                    
+                      <span class="tag-sabor">{{sabor.sabor}}</span>
+                    }   
+                  </div>              
+                                   
+                </div>
+              </div>
+            }
+
+            @for(item of carrinhoDemais; track item.id) {
+              <div class="item">
+                <div class="info">
+                    <span class="quantidade">{{item.quantidade}} x </span>
+                    <span class="nome">{{item.nome}}</span>
+                </div>
+
+                <div class="acoes">
+                    <span class="preco">{{item.valor * item.quantidade | currency:'BRL'}}</span>
+                    
+                </div>
+              </div>
+            }               
+
+          </div>  
+
+          <div class="valor-pedido">
+            <p>Valor dos itens: {{valorProdutos | currency:'BRL'}}</p>    
+            <p>Valor do frete: {{valorFrete | currency:'BRL'}} </p>
+            <p>Valor total: {{valorTotal | currency:'BRL'}} </p>
+          </div>
+        </div>
+
+      </div>
+
+
+    </div>
+  </div>
+</div>

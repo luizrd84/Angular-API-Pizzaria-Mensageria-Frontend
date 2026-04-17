@@ -1,0 +1,18 @@
+
+<div class="card-produto">
+
+  <div class="card-info">
+    <p class="nome">{{nome}}</p>
+    <p class="preco">{{ valor | currency:'BRL' }}</p>
+    <button class="add-btn"
+    (click)="finalizarEscolhaSabores()">
+      Adicionar ao carrinho
+    </button>
+  </div>
+
+  <div class="imagem-wrapper">
+    <!-- <img src="https://savegnagoio.vtexassets.com/arquivos/ids/446459/RefrigeranteOriginalPet600mlCoca1.jpg" alt="Produto"> -->
+    <img src={{imagem}} alt="Produto">
+  </div>
+
+</div>

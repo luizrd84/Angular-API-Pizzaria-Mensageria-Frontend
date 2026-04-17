@@ -1,0 +1,63 @@
+.card-produto {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.card-produto:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  
+}
+
+/* IMAGEM */
+.imagem-wrapper {
+  padding: 5px;
+}
+
+.imagem-wrapper img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* INFO */
+.card-info {
+  padding: 10px 12px 12px;
+}
+
+.nome {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.preco {
+  font-size: 15px;
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+.add-btn {
+    margin-top: 10px;
+    padding: 8px;
+    background: #2e7d32;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.add-btn:hover {
+    background: #27642a;
+}

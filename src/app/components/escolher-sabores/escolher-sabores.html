@@ -1,0 +1,36 @@
+<div class="escolher-sabores-container">
+
+  <div class="modal">
+
+    <button class="close-btn" (click)="fecharModalWindow()">×</button>
+
+    <div class="header">
+      <h1>Escolha os sabores</h1>
+      <p>{{saboresEscolhidos.length}} / {{maximoSabores}}</p>
+    </div>
+
+    <div class="sabores-escolhidos">
+      @for (item of saboresEscolhidos; track item) {
+        <div class="chip">
+          <span>{{ item }}</span>
+          <button (click)="removerSabor(item)">×</button>
+        </div>
+      }
+    </div>
+    
+    <div class="lista-sabores">
+      @for (item of listaSabores; track item.id) {
+        <div class="sabor-item">
+          <span>{{ item.sabor }}</span>
+          <button (click)="selecionarSabor(item.sabor)">Selecionar</button>
+        </div>
+      }
+    </div>
+
+    <div class="footer">
+      <button class="finalizar-btn" (click)="finalizarEscolhaSabores()">Finalizar</button>
+    </div>
+
+  </div>
+
+</div>

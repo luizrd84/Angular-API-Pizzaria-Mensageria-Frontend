@@ -1,0 +1,79 @@
+<div class="carrinho-container">
+
+  <p class="titulo">Carrinho de compras</p>
+
+  <!-- Carrinho vazio -->
+  @if (carrinhoComprasPizzas.length === 0 && carrinhoComprasDemais.length === 0) {
+    <div class="carrinho-vazio">
+        <img src="https://res.cloudinary.com/dv015iiyo/image/upload/v1775838308/carrinho_vazio_zjohci.png" 
+            alt="Carrinho vazio">
+        <p>Seu carrinho está vazio</p>
+    </div>
+  }
+  @else {
+    <div class="lista-itens">
+    
+        @for (item of carrinhoComprasPizzas; track item.id) {
+             <div class="item item-pizza">
+
+                <!-- TOPO -->
+                <div class="item-topo">
+                    <div class="info">
+                        <span class="quantidade">1x</span>
+                        <span class="nome">{{item.nome}}</span>
+                    </div>
+
+                    <div class="acoes">
+                        <span class="preco">{{item.valor | currency:'BRL' }}</span>
+                        <div class="controle">
+                            <button (click)="onExcluirPizza(item.id)">x</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SABORES -->
+                <div class="sabores">
+                    @if(item.sabores.length === 1) {
+                        <p>Sabor:</p>                    
+                    } @else {
+                        <p>Sabores:</p>                    
+                    }                    
+                    @for(sabor of item.sabores; track sabor.id) {                    
+                        <span class="tag-sabor">{{sabor.sabor}}</span>
+                    }                    
+                </div>
+            </div>
+        }
+
+        @for(item of carrinhoComprasDemais; track item.id) {
+            <div class="item">
+                <div class="info">
+                    <span class="quantidade">{{item.quantidade}} x </span>
+                    <span class="nome">{{item.nome}}</span>
+                </div>
+
+                <div class="acoes">
+                    <span class="preco">{{item.valor * item.quantidade | currency:'BRL'}}</span>
+
+                    <div class="controle">
+                        <button (click)="onAumentar(item.id)">+</button>
+                        <button (click)="onDiminuir(item.id)">-</button>                
+                    </div>
+                </div>
+            </div>
+        }               
+
+    </div>
+  }   
+
+  <div class="valor-pedido">
+    <p>Valor dos itens: {{valorTotal | currency:'BRL'}}</p>    
+  </div>
+
+  <!-- Rodapé -->
+  <div class="continuar-pedido">
+    <p>Clique em continuar para calcular o frete e finalizar o pedido.</p>
+    <button class="details_btn" (click)="onAbrirModalFinalizarPedido()">Continuar</button>
+  </div>
+
+</div>
