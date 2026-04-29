@@ -1,0 +1,174 @@
+.banner {
+  width: 100%;
+  height: clamp(120px, 22vw, 250px);   
+  max-height: 40vh;     
+
+  background: #000;    
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  min-height: 55vh;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;  
+}
+
+.titulo {
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.titulo h1 {
+  color: #505050;
+  text-align: center;
+  margin: 0 auto;
+}
+
+
+
+/* CARD PRINCIPAL */
+.notificacao-card {
+  width: 90%;
+  max-width: 500px;
+  margin: 15px auto;
+  padding: 15px;
+
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  background-color: #fff;
+  transition: all 0.2s ease;
+}
+
+/* HOVER */
+.notificacao-card:hover {
+  transform: scale(1.01);
+}
+
+/* NÃO LIDA */
+.nao-lida {
+  border-left: 6px solid #28a745;
+  background-color: #f6fff8;
+  font-weight: 500;
+}
+
+/* LIDA */
+.lida {
+  opacity: 0.6;
+  border-left: 6px solid #ccc;
+}
+
+/* HEADER */
+.notificacao-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.titulo {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.data-group {
+  display: flex;
+  gap: 5px; /* controla distância */
+  font-size: 12px;
+  color: #777;
+}
+
+.hora {
+  opacity: 0.8;
+}
+
+.data {
+  font-size: 12px;
+  color: #777;
+}
+
+/* BODY */
+.notificacao-body {
+  margin-bottom: 10px;
+}
+
+.mensagem {
+  font-size: 14px;
+  color: #333;
+}
+
+/* FOOTER (BOTÕES) */
+.notificacao-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* BOTÕES PADRÃO */
+.btn {
+  flex: 1;
+  padding: 10px;
+
+  border: none;
+  border-radius: 8px;
+
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+/* BOTÃO DELETAR */
+.btn.deletar {
+  background-color: #dc3545;
+}
+
+.btn.deletar:hover {
+  background-color: #c82333;
+}
+
+/* BOTÃO LIDO */
+.btn.lido {
+  background-color: #28a745;
+}
+
+.btn.lido:hover {
+  background-color: #218838;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 480px) {
+  .banner {
+    height: 90px; 
+  }
+}

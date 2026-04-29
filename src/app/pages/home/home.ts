@@ -82,34 +82,9 @@ export class Home {
   }
 
 
-
-  salvarCookie() {
-    this.pedidoCookieService.adicionarPedidoAoCookie("69d5746c72cd0c357414ad2e", "99999999");
-    this.pedidoCookieService.adicionarPedidoAoCookie("69d57cea7bf92749dacd77f8", "99999999");
-  }
-
-  carregarCookie() {
-    this.pedidoCookieService.getPedidosDoCookie()
-    .forEach(p => console.log(p));
-  }
-
-  carregarPedidos() { 
- 
-    this.pedidoCookieService.buscarMeusPedidos()
-      .subscribe(res => {
-        console.log(res);
-      }
-    );
-  }
-
-  limparCookie() {
-    document.cookie = "pedidos=; path=/; max-age=0";
-  }
-
   mostrarModal() {    
     const modalInstance = this.modal();   
-    modalInstance!.showModal('Sucesso', 'Login efetuado com sucesso', 'Ok');   
-    //this.cdr.markForCheck();  
+    modalInstance!.showModal('Sucesso', 'Login efetuado com sucesso', 'Ok');       
   }
 
   mostrarModalComComando() {    

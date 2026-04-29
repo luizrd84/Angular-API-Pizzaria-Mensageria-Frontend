@@ -5,6 +5,10 @@ import { App } from './app/app';
 import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
 
+
+
+// (window as any).global = window;
+
 registerLocaleData(localePt);
 
 bootstrapApplication(App, appConfig)

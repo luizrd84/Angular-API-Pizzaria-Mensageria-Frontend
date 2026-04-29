@@ -1,0 +1,133 @@
+<div class="banner">
+
+    <img src="https://res.cloudinary.com/dv015iiyo/image/upload/v1775755259/Pizzaria_Banner2_wfbqe1.jpg" alt="banner">
+
+</div>
+<div class="container">  
+
+    <h1>Acompanhamento de pedidos</h1>
+
+    <h3>Olá, Cliente</h3>
+    <h3>Seus pedidos:</h3>
+
+    @if(pedidos.length === 0) {
+        <p class="sem-pedidos">Não foram encontrados pedidos feitos neste dispositivo.</p>
+    } @else {
+
+        <div class="lista-pedidos">
+
+            @for(pedido of pedidos; track pedido.dataCriacao) {
+
+                <div class="pedido-card">
+                    
+                    <div class="linha">
+                        <span><strong>Data:</strong> {{pedido.dataCriacao | date:'dd/MM/yyyy'}}</span>
+                        <span><strong>Hora:</strong> {{pedido.dataCriacao | date:'HH:mm'}}</span>
+                    </div>
+
+                    <p>
+                        <strong>
+                            {{ pedido.tipoEntrega === 'entrega' ? 'Entrega' : 'Retirada' }}
+                        </strong>
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        @if(pedido.status === "PENDING") {
+                            Pendente de aceitação
+                        } @else if (pedido.status === "ACCEPTED") {
+                            Em preparação
+                        } @else {
+                            Outro status
+                        }
+                    </p>
+
+                    <p><strong>Valor:</strong> {{pedido.valor | currency:'BRL'}}</p>
+
+                    <button (click)="abrirDetalhe(pedido)">Detalhar</button>
+
+                </div>
+
+            }
+
+        </div>
+    }
+
+
+    <!-- MODAL -->
+    @if(pedidoSelecionado) {
+        <div class="overlay" (click)="fecharModal()"></div>
+
+        <div class="modal">
+            <div class="modal-content">
+            <h2>Detalhes do Pedido</h2>
+
+            <div class="linha">
+                <span><strong>Data:</strong> {{pedidoSelecionado.dataCriacao | date:'dd/MM/yyyy'}}</span>
+                <span><strong>Hora:</strong> {{pedidoSelecionado.dataCriacao | date:'HH:mm'}}</span>
+            </div>
+                
+            @if(pedidoSelecionado.status === "PENDING") {
+                <p><strong>Status:</strong> Pendente de aceitação</p>
+            } @else if (pedidoSelecionado.status === "ACCEPTED") {
+                <p><strong>Status:</strong> Em preparação</p>
+            } @else {
+                <p><strong>Status:</strong> Adicionar outros status</p>
+            }
+            
+            @if (pedidoSelecionado.tipoEntrega === "entrega") {
+                <p><strong>Entrega</strong></p>        
+            } @else {
+                <p><strong>Retirada</strong></p>
+            }
+            <span><strong>Horário de Entrega:</strong> {{pedidoSelecionado.horarioEntrega | date:'HH:mm'}}</span>
+        
+            <h3>Itens:</h3>
+
+            @for(item of pedidoSelecionado.itens; track $index) {
+            <div class="item">
+                <p>{{item.nome}} (x{{item.quantidade}})</p>
+                <p>Valor: {{item.valor | currency:'BRL'}}</p>
+
+                @if(item.pizza) {
+                    <p>{{item.sabores!.length > 1 ? 'Sabores:' : 'Sabor:'}}</p>
+                    @for(sabor of item.sabores; track $index) {
+                        <p>- {{sabor}}</p>  
+                    }
+                    
+                }
+            </div>
+            }
+
+            <p><strong>Valor do Frete:</strong> {{pedidoSelecionado.valorFrete | currency:'BRL'}}</p>
+                
+            <p><strong>Valor Total:</strong> {{pedidoSelecionado.valor | currency:'BRL'}}</p>
+
+            @if(pedidoSelecionado.statusPagamento === "PAGO") {
+                <p><strong>Status Pagamento:</strong> Pago</p>
+            } @else {
+                <p><strong>Status Pagamento:</strong> Ainda não pago</p>
+            }
+
+            
+            </div>
+
+            <div class="modal-footer">
+                <button (click)="fecharModal()">Fechar</button>
+            </div>
+        </div>
+    }
+
+    <p class="obs">Obs. os horários podem não ser exatos, pois são os horários que o sistema recebeu a informação</p>
+
+
+
+
+
+    <!-- vou usar isso depois - ao salvar o pedido salvar o cookie e permitir ver no acompanhamento de pedidos -->
+    <button (click)="salvarCookie()">Salvar Cookie</button>
+    <button (click)="carregarCookie()">Ler Cookie</button>
+    <button (click)="limparCookie()">Limpar Cookie</button>
+    <button (click)="carregarPedidos()">Carregar Pedidos salvos no cookie</button>
+
+</div>

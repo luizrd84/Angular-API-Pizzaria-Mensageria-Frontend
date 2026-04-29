@@ -1,0 +1,161 @@
+<app-message-modal #modal></app-message-modal>
+
+<div class="container">
+<h1 class="titulo">Controle de estoque</h1>
+
+<!-- PIZZAS -->
+<h2>Tipos de pizza:</h2>
+
+<div class="lista">
+  @for (item of produtosPizzas(); track item.id) { 
+    <div class="item-card">
+      <img class="item-img" [src]="item.imagem" alt="">
+
+      <div class="item-info">
+        <p><strong>Pizza:</strong> {{item.nome}}</p>    
+        <p><strong>Valor:</strong> {{item.valor | currency:'BRL'}}</p>       
+        <p><strong>Sabores:</strong> {{item.quantidadeSabores}}</p>
+      </div>
+
+      <div class="item-acoes">        
+        <button class="danger" (click)="deletarPizza(item.id)">Deletar</button>
+      </div>
+    </div>
+  }
+</div>
+@if (mostrarCadastroNovaPizza) {
+    <div class="cadastrar-novo">
+        <h3>Informe os dados para o novo produto</h3>
+        <p>Imagem URL:</p> 
+        <input type="text" placeholder="Url da imagem" [(ngModel)]="novaPizza.imagem">
+        <p>Nome</p>
+        <input type="text" placeholder="Nome do produto" [(ngModel)]="novaPizza.nome">
+        <p>Quantidade de Sabores:</p>
+        <input type="number" placeholder="Quantidade" [(ngModel)]="novaPizza.quantidadeSabores">
+        <p>Valor</p>        
+        <input type="text"
+          [value]="formatarMoeda(novaPizza.valor)"
+          (input)="onInputMoeda($event, novaPizza, 'valor')"
+        >
+        <button class="btn-add" (click)="confirmarCadastramentoPizza()">Confirmar cadastramento</button>     
+    </div>
+
+}@else {
+    <button class="btn-add" (click)="abrirMenuCadastroNovaPizza()">Cadastrar novo</button>
+}
+
+<hr/>
+
+
+<!-- SABORES -->
+<h2>Sabores das pizzas</h2>
+
+<div class="lista">
+  @for (item of saboresPizzas(); track item.id) {
+    <div class="item-linha">
+      <p>{{item.sabor}}</p>
+      <button class="danger" (click)="deletarSabor(item.id!)">Deletar</button>
+    </div>
+  }
+</div>
+@if (mostrarCadastroNovoSabor) {
+    <div class="cadastrar-novo">
+      <h3>Informe os dados para o novo sabor</h3>
+      <p>Sabor</p>   
+      <input type="text" placeholder="Sabor" [(ngModel)]="novoSabor">
+      <button class="btn-add" (click)="confirmarCadastramentoSabor()">Confirmar cadastramento</button>     
+    </div>
+}@else {
+    <button class="btn-add" (click)="abrirMenuCadastroNovoSabor()">Cadastrar novo</button>
+}
+
+<hr/>
+
+
+<!-- DEMAIS PRODUTOS -->
+<h2>Demais produtos</h2>
+
+<div class="lista">
+  @for (item of produtosDemais(); track item.id) {
+    <div class="item-card">
+      <img class="item-img" [src]="item.imagem" alt="">
+
+      <div class="item-info">
+        <p><strong>Produto:</strong> {{item.nome}}</p>    
+        <p><strong>Valor:</strong> {{item.valor | currency:'BRL'}}</p>            
+      </div>
+
+      <div class="item-acoes">        
+        <button class="danger" (click)="deletarProdutoDemais(item.id)">Deletar</button>
+      </div>
+    </div>
+  }
+</div>
+@if (mostrarCadastroNovoProdutoDemais) {  
+    <div class="cadastrar-novo">        
+      <h3>Informe os dados para o novo produto</h3>
+      <p>Imagem URL:</p>
+      <input type="text" placeholder="Url da imagem" [(ngModel)]="novoProduto.imagem">
+      <p>Nome</p>
+      <input type="text" placeholder="Nome do produto" [(ngModel)]="novoProduto.nome">
+      <p>Quantidade:</p>
+      <input type="number" placeholder="Quantidade" [(ngModel)]="novoProduto.quantidade">
+      <p>Valor</p>
+      <input type="text"
+        [value]="formatarMoeda(novoProduto.valor)"
+        (input)="onInputMoeda($event, novoProduto, 'valor')"
+      >
+      <button class="btn-add" (click)="confirmarCadastramentoProdutoDemais()">Confirmar cadastramento</button>     
+    </div>
+}@else {
+    <button class="btn-add" (click)="abrirMenuCadastroNovaProdutoDemais()">Cadastrar novo</button>
+}
+
+
+
+<hr/>
+
+
+<!-- ESTOQUE BEBIDAS -->
+<h2>Estoque de bebidas</h2>
+<p class="texto-informativo">Informe a quantidade de bebidas disponíveis em estoque.</p>
+
+<div class="lista">
+  @for (item of produtosDemais(); track item.id) {
+    <div class="estoque-linha">
+      <p>{{item.nome}}</p>    
+      <p>Quantidade: {{item.quantidade}}</p>
+
+      <input #inputQtdProd type="number" placeholder="Nova quantidade" step="1"
+        (input)="atualizarQuantidadeDemaisProdutos(item.id, $event)"
+      >
+    </div>
+  }
+</div>
+
+<button class="btn-add" (click)="salvarNovaQuantidadeDemaisProdutos()">Salvar novas quantidades</button>
+
+<hr/>
+
+<!-- ESTOQUE SABORES -->
+<h2>Estoque de sabores</h2>
+<p class="texto-informativo">Defina a quantidade de sabores disponíveis para comercialização conforme ingredientes 
+    disponíveis na pizzaria.
+</p>
+
+<div class="lista">
+  @for (item of saboresPizzas(); track item.id) {
+    <div class="estoque-linha">
+      <p>{{item.sabor}}</p>
+      <p>Quantidade: {{item.quantidade}}</p>
+
+      <input #inputQtd type="number" placeholder="Nova quantidade" step="1"
+        (input)="atualizarQuantidadeSabores(item.id!, $event)"        
+      >
+    </div>
+  }
+</div>
+
+<button class="btn-add" (click)="salvarNovaQuantidadeSabores()">Salvar novas quantidades</button>
+
+</div>

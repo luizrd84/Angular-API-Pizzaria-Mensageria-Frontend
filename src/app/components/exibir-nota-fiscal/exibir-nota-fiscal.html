@@ -1,0 +1,70 @@
+<div class="overlay">
+  <div class="modal">
+
+    <div class="modal-header">
+      <h2>Nota Fiscal</h2>
+      <button class="close-btn" (click)="onFecharModal()">✖</button>
+    </div>
+
+    <div class="modal-body">
+
+        <div class="info">
+            <p><strong>Cliente:</strong> {{ notaFiscal.cliente }}</p>
+            <p><strong>Telefone:</strong> {{ notaFiscal.telefone }}</p>
+            <p><strong>Endereço:</strong> {{ notaFiscal.endereco }}</p>
+            <p><strong>Data Emissão da nota fiscal:</strong> {{ notaFiscal.dataEmissao | date:'dd/MM/yyyy HH:mm'}}</p>
+            @if(notaFiscal.tipoEntrega == "endereço") {
+                <p>Entrega no endereço cadastrado</p>
+            } @else if(notaFiscal.tipoEntrega == "retirada") {
+                <p>Retirada no balcão</p>
+            }
+        </div>
+
+        <div class="itens">
+            <p>Itens do pedido:</p>
+            @for (item of notaFiscal.itens; track item.produtoId) {
+
+                <div class="item-card">
+            
+                    @for(item of notaFiscal.itens; track $index) {
+                        @if(produtosPizzasMap().get(item.produtoId)) {
+                            <p>{{item.quantidade}} x {{produtosPizzasMap().get(item.produtoId)?.nome}}</p>    
+                            <p>Valor: {{item.valor * item.quantidade | currency:'BRL'}}</p>            
+                            @if(item.saboresId.length > 1) {
+                                <p>Sabores:</p>
+                            } @else if(item.saboresId.length === 1) {
+                                <p>Sabor:</p>
+                            }      
+                            <div class="sabores">
+                                @for(sabor of item.saboresId; track $index) {                        
+                                    <span class="sabor">
+                                        {{saboresMap().get(sabor)?.sabor}}
+                                    </span>
+                                }
+                            </div>  
+                        }
+                        @if(produtosDemaisMap().get(item.produtoId)) {
+                            <p>{{item.quantidade}} x {{produtosDemaisMap().get(item.produtoId)?.nome}}</p>    
+                            <p>Valor: {{item.valor * item.quantidade | currency:'BRL'}}</p>            
+                        }               
+
+                    }
+
+                </div>
+            }
+        </div>
+
+    </div>
+
+    <div class="modal-footer">
+        
+        <p><strong>Valor dos itens:</strong> {{notaFiscal.valorTotal - notaFiscal.valorFrete | currency:'BRL'}}</p>
+        <p><strong>Valor do Frete:</strong> {{notaFiscal.valorFrete | currency:'BRL'}}</p>
+        <p><strong>Valor Total:</strong> {{notaFiscal.valorTotal| currency:'BRL'}}</p>        
+    </div>
+
+  </div>
+</div>
+
+
+

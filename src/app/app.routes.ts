@@ -7,13 +7,35 @@ export const routes: Routes = [
         loadComponent: () =>
         import('./pages/home/home')
             .then(c => c.Home)
-    }    
-   /* {
-        path: 'adicionarprojeto',
+    },
+    {
+        path: 'acompanhar-pedidos',
         loadComponent: () =>
-        import('./pages/add-new-project/add-new-project')
-            .then(c => c.AddNewProject),
-        canActivate: [authGuard]
-    }*/
+        import('./pages/cliente-acompanhar-pedidos/cliente-acompanhar-pedidos')
+            .then(c => c.ClienteAcompanharPedidos)
+        
+    },
+    {
+        path: 'notificacoes',
+        loadComponent: () =>
+        import('./pages/cliente-notificacoes/cliente-notificacoes')
+            .then(c => c.ClienteNotificacoes)
+        
+    },
+    {
+        path: 'dashboard-pedidos',
+        loadComponent: () =>
+        import('./pages/pizzaria-dashboard-pedidos/pizzaria-dashboard-pedidos')
+            .then(c => c.PizzariaDashboardPedidos)
+        
+    },
+    {
+        path: 'dashboard-estoque',
+        loadComponent: () =>
+        import('./pages/pizzaria-dashboard-estoque/pizzaria-dashboard-estoque')
+            .then(c => c.PizzariaDashboardEstoque)
+        
+    }
+
 
 ];

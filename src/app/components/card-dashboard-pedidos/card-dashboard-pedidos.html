@@ -1,0 +1,186 @@
+<!-- LISTA DE PEDIDOS -->
+<div class="lista-pedidos">
+    <!-- @for(pedido of pedidos; track pedido.id) {                 -->
+    @for(pedido of pedidosFiltrados; track pedido.id) {
+        <div class="card-pedido">
+            <div class="card-header">
+                <h3>Pedido #{{ pedido.dataCriacao | date:'dd/MM' }}-{{ pedido.id.slice(-4).toUpperCase() }}</h3>
+                                                                
+                @if(pedido.status === "PENDING") {
+                    <span class="status">Pendente de Aceitação</span>
+                } @else if(pedido.status === "PREPARING") {
+                    <span class="status">Em produção</span>
+                } @else if(pedido.status === "READY-RETIRADA") {
+                    <span class="status">Pronto para Retirada</span>
+                } @else if(pedido.status === "READY-ENTREGA") {
+                    <span class="status">Pronto para Entrega</span>
+                } @else if(pedido.status === "A-CAMINHO") {
+                    <span class="status">Em Rota de Entrega</span>
+                } @else if(pedido.status === "CONCLUIDO-ENTREGA") {
+                    <span class="status">Entrega Finalizada</span>
+                } @else if(pedido.status === "CONCLUIDO-RETIRADA") {
+                    <span class="status">Retirada Finalizada</span>
+                }
+                
+            </div>
+            <div class="card-body">
+                <div class="grid-info">
+                    <p><strong>Data:</strong> {{ pedido.dataCriacao | date:'dd/MM/yyyy HH:mm' }}</p>
+                    <p><strong>Tempo:</strong> {{ tempoDecorrido(pedido.dataCriacao) }}</p>
+                    <p><strong>Cliente:</strong> {{ pedido.cliente }}</p>
+                    <p><strong>Telefone:</strong> {{ pedido.telefone }}</p>
+                    <p><strong>Endereço:</strong> {{ pedido.endereco }}</p>
+                    @if(pedido.entrega === "endereco") {
+                        <p><strong>Entrega:</strong> Receber no endereço</p>
+                    } @else if (pedido.entrega === "retirada") {
+                        <p><strong>Entrega:</strong> Retirar</p>
+                    }   
+                </div>
+
+                <hr>
+                <h4>Itens do pedido</h4>
+
+                <div class="itens">
+                    @for(item of pedido.itens; track $index) {
+                        <div class="item">
+
+                            <!-- LADO ESQUERDO -->
+                            <div class="item-info">
+                                <p>{{ item.quantidade }}x <strong>{{ item.nome }}</strong></p>
+
+                                @if(item.pizza) {
+                                    <div class="sabores-container">
+
+                                        <span class="sabores-label">
+                                            @if(item.sabores?.length! > 1) {
+                                                Sabores:
+                                            } @else {
+                                                Sabor:
+                                            }
+                                        </span>                      
+
+                                        <ul class="sabores-lista">
+                                            @for(sabor of item.sabores; track $index) {
+                                                <li class="sabor-tag">
+                                                    {{ sabor }}
+                                                </li>
+                                            }                            
+                                        </ul>
+                                    </div>
+                                }
+                            </div>
+                            <!-- LADO DIREITO -->
+                            <div class="item-valor">
+                                <p>{{ item.valor * item.quantidade | currency:'BRL' }}</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <hr>
+
+                <div class="valores">
+                    <p>Itens: {{(pagamentosMap.get(pedido.id)?.valor ?? 0) - pedido.valorFrete | currency:'BRL' }}</p>
+                    <p>Frete: {{ pedido.valorFrete | currency:'BRL' }}</p>
+                    <p class="total">Total: {{(pagamentosMap.get(pedido.id)?.valor ?? 0) | currency:'BRL' }}</p>
+                </div>
+
+                <hr>
+
+                <div class="pagamento">
+                    <h4>Pagamento</h4>
+                    @if((pagamentosMap.get(pedido.id)?.momentoPagamento ?? "") === "RETIRADA") {
+                        <p>Pagamento na retirada.</p>
+                    } @else if ((pagamentosMap.get(pedido.id)?.momentoPagamento ?? "") === "ENTREGA") {
+                        <p>Pagamento antecipado.</p>
+                    }        
+                    <p>Forma de pagamento: {{(pagamentosMap.get(pedido.id)?.formaPagamento ?? "")}}</p>
+                    <p>Status do pagamento: {{(pagamentosMap.get(pedido.id)?.status ?? "")}}</p>
+                    <p>Horário do pagamento: {{(pagamentosMap.get(pedido.id)?.dataPagamento ?? "") | date:'dd/MM/yyyy HH:mm'}}</p>
+
+                </div>
+
+                @if(mostrarEntrega){
+                    <hr>
+
+                    <div class="entrega">                            
+                        @if(pedido.entrega === "endereco") {
+                            <h4>Entrega:</h4>                                    
+                            <p>Motorista: {{(entregasMap.get(pedido.id)?.motorista ?? "")}}</p>
+                            @if((entregasMap.get(pedido.id)?.horarioSaida)) {
+                                <p>Saiu para a entrega: {{(entregasMap.get(pedido.id)?.horarioSaida ?? "") | date:'dd/MM/yyyy HH:mm'}}</p>
+                            } @else {
+                                <p>A entrega ainda não foi iniciada</p>
+                            }                                            
+                            @if((entregasMap.get(pedido.id)?.horarioEntrega ?? "")) {            
+                                <p>Entrega finalizada: {{(entregasMap.get(pedido.id)?.horarioEntrega ?? "") | date:'dd/MM/yyyy HH:mm'}}</p>
+                            } @else if((entregasMap.get(pedido.id)?.horarioSaida ?? "")) {
+                                <p>Tempo em entrega: {{ tempoDecorrido(entregasMap.get(pedido.id)!.horarioSaida!) }}</p>
+                                <p>Entrega finalizada: - </p>
+                            } @else {
+                                <p>Entrega não realizada: - </p>
+                            }            
+                        } @else if (pedido.entrega === "retirada") {
+                            <h4>Retirada:</h4>
+                            @if((entregasMap.get(pedido.id)?.horarioEntrega ?? "")) {            
+                                <p>Retirada realizada: {{(entregasMap.get(pedido.id)?.horarioEntrega ?? "") | date:'dd/MM/yyyy HH:mm'}}</p>
+                            } @else {
+                                <p>Retirada não realizada: - </p>
+                            }            
+                        }  
+                    </div>
+                }    
+                
+                @if(pedido.status === "READY-ENTREGA") {
+                    <div class="motorista">
+                        <hr>
+                        <label for="">Nome do Motorista:  </label>
+                        <input type="text" [(ngModel)]="nomeMotorista" placeholder="Informe o Nome do Motorista">
+                    </div>
+                }
+
+                <div class="acoes">
+                    @if((pagamentosMap.get(pedido.id)?.status ?? "") === "PENDENTE") {
+                        <button (click)="registrarPagamento.emit(pedido.id)" class="btn">Registrar Pagamento</button>
+                    }                            
+                    @if(pedido.status === "PENDING") {
+                        <button (click)="aceitarPedido.emit(pedido.id)" class="btn">Aceitar pedido</button>
+                        <button (click)="cancelarPedido.emit(pedido.id)" class="btn btn-outline">Recusar pedido</button>
+                    }                            
+                    @if(pedido.status === "PREPARING") {
+                        <button (click)="marcarComoPronto.emit(pedido.id)" class="btn">Marcar como pronto</button>
+                        <button (click)="cancelarPedido.emit(pedido.id)" class="btn btn-outline">Cancelar pedido</button>
+                    }                            
+                    @if(pedido.status === "READY-RETIRADA") {
+                        <button (click)="registrarRetirada.emit(pedido.id)" class="btn">Registrar Retirada</button>
+                        <button (click)="cancelarPedido.emit(pedido.id)" class="btn btn-outline">Cancelar pedido</button>
+                    }
+                    @if(pedido.status === "READY-ENTREGA") {
+                        <button (click)="onEnviarParaEntrega(pedido.id)" class="btn">Enviar para entrega</button>
+                        <button (click)="cancelarPedido.emit(pedido.id)" class="btn btn-outline">Cancelar pedido</button>
+                    }
+                    @if(pedido.status === "A-CAMINHO") {
+                        <button (click)="finalizarEntrega.emit(pedido.id)" class="btn">Finalizar Entrega</button>
+                        <button (click)="cancelarPedido.emit(pedido.id)" class="btn btn-outline">Cancelar pedido</button>
+                    }
+                    @if(pedido.status === "CONCLUIDO-ENTREGA") {
+                        <button (click)="emitirNotaFiscal.emit(pedido.id)" class="btn">Emitir Nota Fiscal</button>                                
+                    }
+                    @if(pedido.status === "CONCLUIDO-RETIRADA") {
+                        <button (click)="emitirNotaFiscal.emit(pedido.id)" class="btn">Emitir Nota Fiscal</button>                                
+                    } 
+
+                </div>
+            </div>
+        </div>
+    } @empty {
+        <div class="sem-pedidos">
+            <p>Sem pedidos nesta etapa</p>
+        </div>
+    }
+</div>
+
+
+
+
+          

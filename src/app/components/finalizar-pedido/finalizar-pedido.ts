@@ -12,7 +12,11 @@ import { catchError } from 'rxjs/operators';
 import { ChangeDetectorRef } from '@angular/core';
 import { throwError } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
-import { PagamentoDTO } from '../../models/PagamentoDTO';
+import { CriarPagamentoDTO } from '../../models/CriarPagamentoDTO';
+import { PedidoCookieService } from '../../services/PedidoCookieService';
+import { WebsocketService } from '../../services/WebsocketService';
+import { Notificacao } from '../../models/Notificacao';
+import { NotificacaoService } from '../../services/NotificacaoService';
 
 @Component({
   selector: 'app-finalizar-pedido',
@@ -27,6 +31,9 @@ export class FinalizarPedido {
 
   pedidoService = inject(PedidoService);
   cdr = inject(ChangeDetectorRef);
+  pedidoCookieService = inject(PedidoCookieService);
+  wsService = inject (WebsocketService);
+  notificacaoService = inject(NotificacaoService);
 
   @Input() valorProdutos: number = 0;
   valorTotal: number = 0;
@@ -325,7 +332,7 @@ export class FinalizarPedido {
     for(const pizza of this.carrinhoPizzas) {
       let sabores: string[] = [];
       for(const sabor of pizza.sabores) {
-        sabores.push(sabor.id);
+        sabores.push(sabor.id!);
       }
       const item: ItemPedidoDTO = {
         produtoId: pizza.id,
@@ -342,11 +349,10 @@ export class FinalizarPedido {
         quantidade: demais.quantidade,      
       }
       pedido.itens?.push(item);
-      valor += demais.valor;
+      valor += demais.valor * demais.quantidade;
     }
 
     const pedidoFinal = pedido as FinalizarPedidoDTO;
-
     
     this.pedidoService.enviarPedidoBackend(pedidoFinal, this.idempotencyKey).pipe(
 
@@ -371,7 +377,7 @@ export class FinalizarPedido {
             const pagamentoId = (pagamentoRes as any).id;
             
             //CRIAR O PAGAMENTO
-            let pagamento: Partial<PagamentoDTO> = {};
+            let pagamento: Partial<CriarPagamentoDTO> = {};
 
             pagamento.pedidoId = numeroPedido;
             pagamento.valor = valor;
@@ -383,8 +389,17 @@ export class FinalizarPedido {
               pagamento.formaPagamento = this.formaPagamentoAntecipada;
             }   
             
-            const pagamentoFinal = pagamento as PagamentoDTO;
+            const pagamentoFinal = pagamento as CriarPagamentoDTO;
 
+            //Salvar o pedido no cookie:
+            this.pedidoCookieService.adicionarPedidoAoCookie(numeroPedido, pedidoFinal.telefone);
+
+            //Se inscrever no websocket para receber notificações
+            this.wsService.inscreverPedido(numeroPedido, (notificacao: Notificacao) => {
+              this.notificacaoService.adicionarNotificacao(notificacao);              
+            });
+
+            
             if(tipo === "pix") {
               return this.pedidoService.efetivarPagamentoPixBackend(pagamentoFinal, pagamentoId).pipe(
                 //Erro efetivacao Pagamento Pix
@@ -409,9 +424,8 @@ export class FinalizarPedido {
                 })
 
               );
-            }
-            //Se for retirada, não envia o pagamento neste momento, retornado of(null) nesta etapa
-            // return of(null);           
+            }       
+            
           })           
         );
 
@@ -420,8 +434,8 @@ export class FinalizarPedido {
     ).subscribe({
       next: (resFinal) => {
         this.isLoading = false;        
-        this.cdr.markForCheck();
-
+        this.cdr.markForCheck();        
+        
         //mudar de página conforme o tipo de pagamento:
         if(tipo === "pix") {
           this.mostrarPainel7PagarPix = false;
@@ -432,36 +446,38 @@ export class FinalizarPedido {
         } else if (tipo === "retirada") {
           this.mostrarPainel8FormaPagamentoRetirada = false;
           this.mostrarPainel9PedidoRealizadoSemPagamento = true;
-        }
+        }      
 
       },
       error: (erroCustom) => {
 
-         this.isLoading = false;
-         this.cdr.markForCheck();
+        this.isLoading = false;
+        this.cdr.markForCheck();         
 
-          if (erroCustom.etapa === 'criacaoPedido') {            
-            this.mostrarPainel6PagarCartao = false;
-            this.mostrarPainel7PagarPix = false; 
-            this.mostrarPainel8FormaPagamentoRetirada = false;
-            this.mostrarPainel11ErroPedido = true;  
+        if (erroCustom.etapa === 'criacaoPedido') {            
+          this.mostrarPainel6PagarCartao = false;
+          this.mostrarPainel7PagarPix = false; 
+          this.mostrarPainel8FormaPagamentoRetirada = false;
+          this.mostrarPainel11ErroPedido = true;  
 
-            console.error('Erro ao criar o pedido');
-          } else if (erroCustom.etapa === 'criacaoPagamento') {
-            this.mostrarPainel6PagarCartao = false;
-            this.mostrarPainel7PagarPix = false; 
-            this.mostrarPainel8FormaPagamentoRetirada = false;
-            this.mostrarPainel11ErroPedido = true;  
+          console.error('Erro ao criar o pedido');
+        } else if (erroCustom.etapa === 'criacaoPagamento') {
+          this.mostrarPainel6PagarCartao = false;
+          this.mostrarPainel7PagarPix = false; 
+          this.mostrarPainel8FormaPagamentoRetirada = false;
+          this.mostrarPainel11ErroPedido = true;  
 
-            console.error('Erro na criação do pagamento');
-          } else {
-            this.mostrarPainel6PagarCartao = false;
-            this.mostrarPainel7PagarPix = false; 
-            this.mostrarPainel8FormaPagamentoRetirada = false;
-            this.mostrarPainel11ErroPedido = true;
+          console.error('Erro na criação do pagamento');
+        } else {
 
-            console.error('Erro na efetivação do pagamento');
-          }
+          
+          this.mostrarPainel6PagarCartao = false;
+          this.mostrarPainel7PagarPix = false; 
+          this.mostrarPainel8FormaPagamentoRetirada = false;
+          this.mostrarPainel11ErroPedido = true;
+
+          console.error('Erro na efetivação do pagamento');
+        }
 
       }
     });

@@ -1,0 +1,545 @@
+@if(exibirModalNotaFiscal) {
+    <app-exibir-nota-fiscal
+        (fecharModal)="fecharModalNotaFiscal()"
+        [saboresMap]="saboresMap"
+        [produtosDemaisMap]="produtosDemaisMap"
+        [produtosPizzasMap]="produtosPizzasMap"
+        [notaFiscal]="notaFiscal"
+    ></app-exibir-nota-fiscal>
+}
+
+<div class="page">
+
+    <div class="header">
+        <h1>Acompanhamento de pedidos</h1>
+    </div>
+
+    <main>
+
+        <div class="busca">
+            <p>Filtrar por nome do cliente:</p>
+            <input type="text" placeholder="Digite o nome" [(ngModel)]="filtrarPorNome" >
+        </div>
+
+        <!-- PEDIDOS PENDENTES DE ACEITAÇÃO  -->
+
+        <section class="secao-wrapper fundo1">
+            <div class="container">
+
+                <section class="secao fundo1">
+                    <h2>Pedidos pendentes de aceitação</h2>
+                </section>
+
+                <section class="secao fundo1">
+                    <div class="filtros">
+                        <p>Pedidos iniciados:</p>
+                        <div class="radio-group">
+
+                            <input type="radio" id="pendentes-hoje" name="pendentes-hoje" value="hoje" [(ngModel)]="dataPedidos">
+                            <label for="pendentes-hoje">Hoje</label>
+
+                            <input type="radio" id="pendentes-anteriores" name="pendentes-anteriores" value="dias-anteriores" [(ngModel)]="dataPedidos">
+                            <label for="pendentes-anteriores">Dias anteriores</label>
+
+                        </div>
+                    </div>            
+
+                    @if(dataPedidos === "hoje") {
+                        <app-card-dashboard-pedidos
+                            [mostrarEntrega]="false"
+                            [pagamentosMap]="pagamentosMap"
+                            [entregasMap]="entregasMap"
+                            [pedidos]="pedidos"
+                            (cancelarPedido)="cancelarPedido($event)"
+                            (aceitarPedido)="aceitarPedido($event)"
+                            (emitirNotaFiscal)="emitirNotaFiscal($event)"
+                            (enviarParaEntrega)="enviarParaEntrega($event)"
+                            (finalizarEntrega)="finalizarEntrega($event)"
+                            (marcarComoPronto)="marcarComoPronto($event)"
+                            (registrarPagamento)="registrarPagamento($event)"
+                            (registrarRetirada)="registrarRetirada($event)"
+                            [filtroNome]="filtrarPorNome"
+                        ></app-card-dashboard-pedidos>
+                    } @else {
+                        <!-- LISTA com os pedidos anteriores -->
+                        <app-card-dashboard-pedidos
+                            [mostrarEntrega]="false"
+                            [pagamentosMap]="pagamentosMap"
+                            [entregasMap]="entregasMap"
+                            [pedidos]="pedidosAnteriores"
+                            (cancelarPedido)="cancelarPedido($event)"
+                            (aceitarPedido)="aceitarPedido($event)"
+                            (emitirNotaFiscal)="emitirNotaFiscal($event)"
+                            (enviarParaEntrega)="enviarParaEntrega($event)"
+                            (finalizarEntrega)="finalizarEntrega($event)"
+                            (marcarComoPronto)="marcarComoPronto($event)"
+                            (registrarPagamento)="registrarPagamento($event)"
+                            (registrarRetirada)="registrarRetirada($event)"
+                            [filtroNome]="filtrarPorNome"
+                        ></app-card-dashboard-pedidos>
+                    }
+                </section>
+            </div>
+        </section>
+
+        
+
+        <!-- PEDIDOS EM PREPARAÇÃO  -->
+
+        <section class="secao-wrapper fundo2">
+            <div class="container">
+
+                <section class="secao fundo2">
+                    <h2>Pedidos em preparação</h2>
+                </section>
+
+                <section class="secao fundo2">
+                    <div class="filtros">
+                        <p>Pedidos iniciados:</p>
+                        <div class="radio-group">
+
+                            <input type="radio" id="preparing-hoje" name="preparing-hoje" value="hoje" [(ngModel)]="dataPedidosPreparing">
+                            <label for="preparing-hoje">Hoje</label>
+
+                            <input type="radio" id="preparing-anteriores" name="preparing-anteriores" value="dias-anteriores" [(ngModel)]="dataPedidosPreparing">
+                            <label for="preparing-anteriores">Dias anteriores</label>
+
+                        </div>
+                    </div>            
+
+                    @if(dataPedidosPreparing === "hoje") {
+                        <app-card-dashboard-pedidos
+                            [mostrarEntrega]="false"
+                            [pagamentosMap]="pagamentosMap"
+                            [entregasMap]="entregasMap"
+                            [pedidos]="pedidosPreparing"
+                            (cancelarPedido)="cancelarPedido($event)"
+                            (aceitarPedido)="aceitarPedido($event)"
+                            (emitirNotaFiscal)="emitirNotaFiscal($event)"
+                            (enviarParaEntrega)="enviarParaEntrega($event)"
+                            (finalizarEntrega)="finalizarEntrega($event)"
+                            (marcarComoPronto)="marcarComoPronto($event)"
+                            (registrarPagamento)="registrarPagamento($event)"
+                            (registrarRetirada)="registrarRetirada($event)"
+                            [filtroNome]="filtrarPorNome"
+                        ></app-card-dashboard-pedidos>
+                    } @else {
+                        <!-- LISTA com os pedidos anteriores -->
+                        <app-card-dashboard-pedidos
+                            [mostrarEntrega]="false"
+                            [pagamentosMap]="pagamentosMap"
+                            [entregasMap]="entregasMap"
+                            [pedidos]="pedidosAnterioresPreparing"
+                            (cancelarPedido)="cancelarPedido($event)"
+                            (aceitarPedido)="aceitarPedido($event)"
+                            (emitirNotaFiscal)="emitirNotaFiscal($event)"
+                            (enviarParaEntrega)="enviarParaEntrega($event)"
+                            (finalizarEntrega)="finalizarEntrega($event)"
+                            (marcarComoPronto)="marcarComoPronto($event)"
+                            (registrarPagamento)="registrarPagamento($event)"
+                            (registrarRetirada)="registrarRetirada($event)"
+                            [filtroNome]="filtrarPorNome"
+                        ></app-card-dashboard-pedidos>
+                    }
+                </section>
+            </div>
+        </section>
+
+
+        
+        <!-- PEDIDOS PRONTOS PARA RETIRADA  -->
+
+
+        <section class="secao-wrapper fundo1">
+            <div class="container">
+
+                <section class="secao fundo1">
+                    <h2>Pedidos Prontos para Retirada</h2>
+                </section>
+
+                <section class="secao fundo1">
+                    <div class="filtros">
+                        <p>Pedidos iniciados:</p>
+                        <div class="radio-group">
+
+                            <input type="radio" id="readyRetirada-hoje" name="readyRetirada-hoje" 
+                                value="hoje" [(ngModel)]="dataPedidosReadyRetirada">
+                            <label for="readyRetirada-hoje">Hoje</label>
+
+                            <input type="radio" id="readyRetirada-anteriores" name="readyRetirada-anteriores" 
+                                value="dias-anteriores" [(ngModel)]="dataPedidosReadyRetirada">
+                            <label for="readyRetirada-anteriores">Dias anteriores</label>
+
+                        </div>
+                    </div>            
+
+                    @if(dataPedidosReadyRetirada === "hoje") {
+                        <app-card-dashboard-pedidos
+                            [mostrarEntrega]="false"
+                            [pagamentosMap]="pagamentosMap"
+                            [entregasMap]="entregasMap"
+                            [pedidos]="pedidosReadyRetirada"
+                            (cancelarPedido)="cancelarPedido($event)"
+                            (aceitarPedido)="aceitarPedido($event)"
+                            (emitirNotaFiscal)="emitirNotaFiscal($event)"
+                            (enviarParaEntrega)="enviarParaEntrega($event)"
+                            (finalizarEntrega)="finalizarEntrega($event)"
+                            (marcarComoPronto)="marcarComoPronto($event)"
+                            (registrarPagamento)="registrarPagamento($event)"
+                            (registrarRetirada)="registrarRetirada($event)"
+                            [filtroNome]="filtrarPorNome"
+                        ></app-card-dashboard-pedidos>
+                    } @else {
+                        <!-- LISTA com os pedidos anteriores -->
+                        <app-card-dashboard-pedidos
+                            [mostrarEntrega]="false"
+                            [pagamentosMap]="pagamentosMap"
+                            [entregasMap]="entregasMap"
+                            [pedidos]="pedidosAnterioresReadyRetirada"
+                            (cancelarPedido)="cancelarPedido($event)"
+                            (aceitarPedido)="aceitarPedido($event)"
+                            (emitirNotaFiscal)="emitirNotaFiscal($event)"
+                            (enviarParaEntrega)="enviarParaEntrega($event)"
+                            (finalizarEntrega)="finalizarEntrega($event)"
+                            (marcarComoPronto)="marcarComoPronto($event)"
+                            (registrarPagamento)="registrarPagamento($event)"
+                            (registrarRetirada)="registrarRetirada($event)"
+                            [filtroNome]="filtrarPorNome"
+                        ></app-card-dashboard-pedidos>
+                    }
+                </section>
+            </div>
+        </section>
+
+
+
+        <!-- PEDIDOS PRONTOS PARA ENTREGA  -->
+
+        <section class="secao-wrapper fundo2">
+            <div class="container">
+
+                <section class="secao fundo2">
+                    <h2>Pedidos Prontos para Entrega</h2>
+                </section>
+
+                <section class="secao fundo2">
+                    <div class="filtros">
+                        <p>Pedidos iniciados:</p>
+                        <div class="radio-group">
+
+                            <input type="radio" id="readyEntrega-hoje" name="readyEntrega-hoje" 
+                                value="hoje" [(ngModel)]="dataPedidosReadyEntrega">
+                            <label for="readyEntrega-hoje">Hoje</label>
+
+                            <input type="radio" id="readyEntrega-anteriores" name="readyEntrega-anteriores" 
+                                value="dias-anteriores" [(ngModel)]="dataPedidosReadyEntrega">
+                            <label for="readyEntrega-anteriores">Dias anteriores</label>
+
+                        </div>
+                    </div>            
+
+                    @if(dataPedidosReadyEntrega === "hoje") {
+                        <app-card-dashboard-pedidos
+                            [mostrarEntrega]="false"
+                            [pagamentosMap]="pagamentosMap"
+                            [entregasMap]="entregasMap"
+                            [pedidos]="pedidosReadyEntrega"
+                            (cancelarPedido)="cancelarPedido($event)"
+                            (aceitarPedido)="aceitarPedido($event)"
+                            (emitirNotaFiscal)="emitirNotaFiscal($event)"
+                            (enviarParaEntrega)="enviarParaEntrega($event)"
+                            (finalizarEntrega)="finalizarEntrega($event)"
+                            (marcarComoPronto)="marcarComoPronto($event)"
+                            (registrarPagamento)="registrarPagamento($event)"
+                            (registrarRetirada)="registrarRetirada($event)"
+                            [filtroNome]="filtrarPorNome"
+                        ></app-card-dashboard-pedidos>
+                    } @else {
+                        <!-- LISTA com os pedidos anteriores -->
+                        <app-card-dashboard-pedidos
+                            [mostrarEntrega]="false"
+                            [pagamentosMap]="pagamentosMap"
+                            [entregasMap]="entregasMap"
+                            [pedidos]="pedidosAnterioresReadyEntrega"
+                            (cancelarPedido)="cancelarPedido($event)"
+                            (aceitarPedido)="aceitarPedido($event)"
+                            (emitirNotaFiscal)="emitirNotaFiscal($event)"
+                            (enviarParaEntrega)="enviarParaEntrega($event)"
+                            (finalizarEntrega)="finalizarEntrega($event)"
+                            (marcarComoPronto)="marcarComoPronto($event)"
+                            (registrarPagamento)="registrarPagamento($event)"
+                            (registrarRetirada)="registrarRetirada($event)"
+                            [filtroNome]="filtrarPorNome"
+                        ></app-card-dashboard-pedidos>
+                    }
+                </section>
+            </div>
+        </section>
+
+
+
+        <!-- PEDIDOS EM ROTA DE ENTREGA  -->
+
+        <section class="secao-wrapper fundo1">
+            <div class="container">
+
+                <section class="secao fundo1">
+                    <h2>Pedidos Em Rota de Entrega</h2>
+                </section>
+
+                <section class="secao fundo1">
+                    <div class="filtros">
+                        <p>Pedidos iniciados:</p>
+                        <div class="radio-group">
+
+                            <input type="radio" id="aCaminho-hoje" name="aCaminho-hoje" 
+                                value="hoje" [(ngModel)]="dataPedidosACaminho">
+                            <label for="aCaminho-hoje">Hoje</label>
+
+                            <input type="radio" id="aCaminho-anteriores" name="aCaminho-anteriores" 
+                                value="dias-anteriores" [(ngModel)]="dataPedidosACaminho">
+                            <label for="aCaminho-anteriores">Dias anteriores</label>
+
+                        </div>
+                    </div>            
+
+                    @if(dataPedidosACaminho === "hoje") {
+                        <app-card-dashboard-pedidos
+                            [mostrarEntrega]="true"
+                            [pagamentosMap]="pagamentosMap"
+                            [entregasMap]="entregasMap"
+                            [pedidos]="pedidosACaminho"
+                            (cancelarPedido)="cancelarPedido($event)"
+                            (aceitarPedido)="aceitarPedido($event)"
+                            (emitirNotaFiscal)="emitirNotaFiscal($event)"
+                            (enviarParaEntrega)="enviarParaEntrega($event)"
+                            (finalizarEntrega)="finalizarEntrega($event)"
+                            (marcarComoPronto)="marcarComoPronto($event)"
+                            (registrarPagamento)="registrarPagamento($event)"
+                            (registrarRetirada)="registrarRetirada($event)"
+                            [filtroNome]="filtrarPorNome"
+                        ></app-card-dashboard-pedidos>
+                    } @else {
+                        <!-- LISTA com os pedidos anteriores -->
+                        <app-card-dashboard-pedidos
+                            [mostrarEntrega]="true"
+                            [pagamentosMap]="pagamentosMap"
+                            [entregasMap]="entregasMap"
+                            [pedidos]="pedidosAnterioresACaminho"
+                            (cancelarPedido)="cancelarPedido($event)"
+                            (aceitarPedido)="aceitarPedido($event)"
+                            (emitirNotaFiscal)="emitirNotaFiscal($event)"
+                            (enviarParaEntrega)="enviarParaEntrega($event)"
+                            (finalizarEntrega)="finalizarEntrega($event)"
+                            (marcarComoPronto)="marcarComoPronto($event)"
+                            (registrarPagamento)="registrarPagamento($event)"
+                            (registrarRetirada)="registrarRetirada($event)"
+                            [filtroNome]="filtrarPorNome"
+                        ></app-card-dashboard-pedidos>
+                    }
+                </section>
+            </div>
+        </section>
+
+
+        
+        <!-- CONCLUIDOS-ENTREGA  -->
+
+        <section class="secao-wrapper fundo2">
+            <div class="container">
+
+                <section class="secao fundo2">
+                    <h2>Pedidos Concluídos - Entregues</h2>
+                </section>
+
+                <section class="secao fundo2">
+                    <div class="filtros">
+                        <p>Pedidos iniciados:</p>
+                        <div class="radio-group">
+
+                            <input type="radio" id="concluidosEntrega-hoje" name="concluidosEntrega-hoje" 
+                                value="hoje" [(ngModel)]="dataPedidosConcluidoEntrega">
+                            <label for="concluidosEntrega-hoje">Hoje</label>
+
+                            <input type="radio" id="concluidosEntrega-anteriores" name="concluidosEntrega-anteriores" 
+                                value="dias-anteriores" [(ngModel)]="dataPedidosConcluidoEntrega">
+                            <label for="concluidosEntrega-anteriores">Últimos 7 Dias</label>
+
+                        </div>
+                    </div>            
+
+                    @if(dataPedidosConcluidoEntrega === "hoje") {
+                        <app-card-dashboard-pedidos
+                            [mostrarEntrega]="true"
+                            [pagamentosMap]="pagamentosMap"
+                            [entregasMap]="entregasMap"
+                            [pedidos]="pedidosConcluidosEntregaHoje"
+                            (cancelarPedido)="cancelarPedido($event)"
+                            (aceitarPedido)="aceitarPedido($event)"
+                            (emitirNotaFiscal)="emitirNotaFiscal($event)"
+                            (enviarParaEntrega)="enviarParaEntrega($event)"
+                            (finalizarEntrega)="finalizarEntrega($event)"
+                            (marcarComoPronto)="marcarComoPronto($event)"
+                            (registrarPagamento)="registrarPagamento($event)"
+                            (registrarRetirada)="registrarRetirada($event)"
+                            [filtroNome]="filtrarPorNome"
+                        ></app-card-dashboard-pedidos>
+                    } @else {
+                        <!-- LISTA com os pedidos anteriores -->
+                        <app-card-dashboard-pedidos
+                            [mostrarEntrega]="true"
+                            [pagamentosMap]="pagamentosMap"
+                            [entregasMap]="entregasMap"
+                            [pedidos]="pedidosAnterioresConcluidosEntrega7Dias"
+                            (cancelarPedido)="cancelarPedido($event)"
+                            (aceitarPedido)="aceitarPedido($event)"
+                            (emitirNotaFiscal)="emitirNotaFiscal($event)"
+                            (enviarParaEntrega)="enviarParaEntrega($event)"
+                            (finalizarEntrega)="finalizarEntrega($event)"
+                            (marcarComoPronto)="marcarComoPronto($event)"
+                            (registrarPagamento)="registrarPagamento($event)"
+                            (registrarRetirada)="registrarRetirada($event)"
+                            [filtroNome]="filtrarPorNome"
+                        ></app-card-dashboard-pedidos>
+                    }
+                </section>
+            </div>
+        </section>
+
+
+
+
+        <!-- CONCLUIDOS-RETIRADA  -->
+
+        <section class="secao-wrapper fundo1">
+            <div class="container">
+
+                <section class="secao fundo1">
+                    <h2>Pedidos Concluídos - Retiradas</h2>
+                </section>
+
+                <section class="secao fundo1">
+                    <div class="filtros">
+                        <p>Pedidos iniciados:</p>
+                        <div class="radio-group">
+
+                            <input type="radio" id="concluidosRetirada-hoje" name="concluidosRetirada-hoje" 
+                                value="hoje" [(ngModel)]="dataPedidosConcluidoRetirada">
+                            <label for="concluidosRetirada-hoje">Hoje</label>
+
+                            <input type="radio" id="concluidosRetirada-anteriores" name="concluidosRetirada-anteriores" 
+                                value="dias-anteriores" [(ngModel)]="dataPedidosConcluidoRetirada">
+                            <label for="concluidosRetirada-anteriores">Últimos 7 Dias</label>
+
+                        </div>
+                    </div>            
+
+                    @if(dataPedidosConcluidoRetirada === "hoje") {
+                        <app-card-dashboard-pedidos
+                            [mostrarEntrega]="true"
+                            [pagamentosMap]="pagamentosMap"
+                            [entregasMap]="entregasMap"
+                            [pedidos]="pedidosConcluidosRetiradaHoje"
+                            (cancelarPedido)="cancelarPedido($event)"
+                            (aceitarPedido)="aceitarPedido($event)"
+                            (emitirNotaFiscal)="emitirNotaFiscal($event)"
+                            (enviarParaEntrega)="enviarParaEntrega($event)"
+                            (finalizarEntrega)="finalizarEntrega($event)"
+                            (marcarComoPronto)="marcarComoPronto($event)"
+                            (registrarPagamento)="registrarPagamento($event)"
+                            (registrarRetirada)="registrarRetirada($event)"
+                            [filtroNome]="filtrarPorNome"
+                        ></app-card-dashboard-pedidos>
+                    } @else {
+                        <!-- LISTA com os pedidos anteriores -->
+                        <app-card-dashboard-pedidos
+                            [mostrarEntrega]="true"
+                            [pagamentosMap]="pagamentosMap"
+                            [entregasMap]="entregasMap"
+                            [pedidos]="pedidosAnterioresConcluidosRetirada7Dias"
+                            (cancelarPedido)="cancelarPedido($event)"
+                            (aceitarPedido)="aceitarPedido($event)"
+                            (emitirNotaFiscal)="emitirNotaFiscal($event)"
+                            (enviarParaEntrega)="enviarParaEntrega($event)"
+                            (finalizarEntrega)="finalizarEntrega($event)"
+                            (marcarComoPronto)="marcarComoPronto($event)"
+                            (registrarPagamento)="registrarPagamento($event)"
+                            (registrarRetirada)="registrarRetirada($event)"
+                            [filtroNome]="filtrarPorNome"
+                        ></app-card-dashboard-pedidos>
+                    }
+                </section>
+            </div>
+        </section>
+
+        <!-- CANCELADOS HOJE  -->
+
+        <section class="secao-wrapper fundo2">
+            <div class="container">
+
+                <section class="secao fundo2">
+                    <h2>Pedidos Cancelados - Hoje</h2>
+                </section>
+
+                <section class="secao fundo2">                              
+                    
+                    <app-card-dashboard-pedidos
+                        [mostrarEntrega]="true"
+                        [pagamentosMap]="pagamentosMap"
+                        [entregasMap]="entregasMap"
+                        [pedidos]="pedidosCanceladosHoje"
+                        (cancelarPedido)="cancelarPedido($event)"
+                        (aceitarPedido)="aceitarPedido($event)"
+                        (emitirNotaFiscal)="emitirNotaFiscal($event)"
+                        (enviarParaEntrega)="enviarParaEntrega($event)"
+                        (finalizarEntrega)="finalizarEntrega($event)"
+                        (marcarComoPronto)="marcarComoPronto($event)"
+                        (registrarPagamento)="registrarPagamento($event)"
+                        (registrarRetirada)="registrarRetirada($event)"
+                        [filtroNome]="filtrarPorNome"
+                    ></app-card-dashboard-pedidos>
+                    
+                </section>
+            </div>
+        </section>
+
+        <section class="secao-wrapper fundo1">
+            <div class="container">
+
+                <section class="secao fundo1">
+                    <h2>Resumo do dia:</h2>
+                </section>
+
+                <section class="secao fundo1">     
+                    
+                    <p>Pedidos ativos ou concluídos: {{pedidosContador}}</p>
+                    <p>Pedidos cancelados: {{pedidosCanceladosContador}}</p>
+                    <p>Pedidos não finalizados: {{pedidosNaoFinalizados}}</p>
+                    <p>Pedidos com entrega: {{entregasContador}}</p>
+                    <p>Pedidos com retirada: {{retiradasContador}}</p>
+                    <p>Pizzas vendidas: {{pizzasContador}}</p>
+                    <p>Valor pizzas vendidas: {{valorPizzasContador | currency:'BRL'}}</p>
+                    <p>Bebidas vendidas: {{bebidasContador}}</p>
+                    <p>Valor bebidas vendidas: {{valorBebidasContador | currency:'BRL'}}</p>
+                    <p>Valor dos fretes: {{valorFretesContador | currency:'BRL'}}</p>
+                    <p>Valor total dos produtos e fretes: {{valorFretesContador + valorBebidasContador + valorPizzasContador| currency:'BRL'}}</p>                  
+                    
+                </section>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+

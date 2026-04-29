@@ -1,6 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Injectable } from '@angular/core';
+import { AcompanhamentoPedidoDTO } from '../models/AcompanhamentoPedidoDTO';
+
 
 @Injectable({
   providedIn: 'root'
@@ -37,11 +39,11 @@ export class PedidoCookieService  {
         // evita duplicado
         const jaExiste = pedidos.some(p => p.id === id);
         if (!jaExiste) {
-            pedidos.push({ id, telefone });
+            pedidos.push({ id, telefone, criadoEm: new Date().toISOString() });
         }
 
         // limita (ex: 10 pedidos)
-        if (pedidos.length > 10) {
+        if (pedidos.length > 5) {
             pedidos.shift();
         }
         
@@ -63,10 +65,42 @@ export class PedidoCookieService  {
         }
     }   
 
+    getPedidosDoCookieUltimas24horas(): any[] {
+        const cookie = document.cookie
+            .split('; ')
+            .find(row => row.startsWith('pedidos='));
+
+        if (!cookie) return [];
+
+        try {
+            const parsed = JSON.parse(decodeURIComponent(cookie.split('=')[1]));
+            const pedidos = Array.isArray(parsed) ? parsed : [parsed];
+
+            const agora = Date.now();
+            const LIMITE_24H = 24 * 60 * 60 * 1000;
+
+            return pedidos.filter(p => {
+                if (!p.criadoEm) return false;
+
+                const criado = new Date(p.criadoEm).getTime();
+                return (agora - criado) <= LIMITE_24H;
+            });
+
+        } catch {
+            return [];
+        }
+    }
+
     buscarMeusPedidos() {
+        // const pedidos = this.getPedidosDoCookie();
+
+        // return this.http.post( this.apiUrl + '/pedidos/meus-pedidos-cookie', pedidos);        
         const pedidos = this.getPedidosDoCookie();
 
-        return this.http.post( this.apiUrl + '/pedidos/meus-pedidos-cookie', pedidos);        
+        return this.http.post<AcompanhamentoPedidoDTO[]>(
+            this.apiUrl + '/pedidos/meus-pedidos-cookie',
+            pedidos
+        ); 
     }
 
 

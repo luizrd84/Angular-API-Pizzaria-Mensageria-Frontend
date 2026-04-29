@@ -1,0 +1,254 @@
+
+
+/* LISTA */
+.lista-pedidos {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* CARD */
+.card-pedido {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: 0.2s;
+}
+
+.card-pedido:hover {
+  transform: translateY(-2px);
+}
+
+/* HEADER DO CARD */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.status {
+  background: #eee;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* GRID INFO */
+.grid-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ITENS */
+.itens {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* importante pra alinhar topo */
+  gap: 10px;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.item-valor {
+  white-space: nowrap;
+  font-weight: bold;
+}
+
+/* VALORES */
+.valores {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.total {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+
+.radio-group {
+  display: flex;
+  gap: 10px;
+}
+
+/* ESCONDE O RADIO ORIGINAL */
+.radio-group input[type="radio"] {
+  display: none;
+}
+
+/* ESTILO BASE (parece botão) */
+.radio-group label {
+  padding: 10px 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  background: white;
+  transition: 0.2s;
+  font-size: 14px;
+}
+
+/* HOVER */
+.radio-group label:hover {
+  background: #f0f0f0;
+}
+
+/* SELECIONADO */
+.radio-group input[type="radio"]:checked + label {
+  background: #175044;
+  color: white;
+  border-color: #175044;
+}
+
+/* OPCIONAL: efeito de clique */
+.radio-group label:active {
+  transform: scale(0.97);
+}
+
+/* CONTAINER */
+.sabores-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sabores-label {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* LISTA EM LINHA */
+.sabores-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* TAG INDIVIDUAL */
+.sabor-tag {
+  padding: 3px 10px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #f9f9f9;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* OPCIONAL: hover leve */
+.sabor-tag:hover {
+  background: #f0f0f0;
+}
+
+.motorista {
+  margin-top: 5px;
+  display: flex;
+  flex-direction: column;
+}
+
+.motorista hr {
+  margin-bottom: 5px;
+}
+
+.motorista label {
+  font-size: 14px;
+}
+
+.motorista input {
+  width: 300px;
+}
+
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+  .container {
+    width: 90%;
+  }
+
+  .grid-info {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* AÇÕES */
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* BOTÃO BASE */
+.btn {
+  background: #175044;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+/* HOVER */
+.btn:hover {
+  opacity: 0.9;
+}
+
+/* BOTÃO SECUNDÁRIO */
+.btn-outline {
+  background: transparent;
+  color: #175044;
+  border: 1px solid #175044;
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+  .acoes {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}

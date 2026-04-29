@@ -1,18 +1,40 @@
 <div class="container_menu-bar">
     <div class="container_menu-bar_left">
         <ul>
-            <li> <a href="" target="_blank"> Home </a></li>
-            <li><span>•</span></li>
-            <li><a href="" target="_blank"> Acompanhar Pedidos </a></li>
-            <li><span>•</span></li>
-            <li><a [routerLink]="['/']"> Administrador </a></li>          
-            <li><span>•</span></li>
-            <li><a [routerLink]="['/']"> Sobre </a></li>    
+            <li> <a [routerLink]="['']"> Home </a></li>
+            <li><span class="separador">•</span></li>
+            <!-- <li><a href="" target="_blank"> Acompanhar Pedidos </a></li> -->
+            <li><a [routerLink]="['acompanhar-pedidos']"> Acompanhar Pedidos </a></li>                       
+            <li><span class="separador">•</span></li>
+            <!-- <li><a [routerLink]="['notificacoes']"> Notificações </a></li>    
+            @if (notificacaoService.contador$ | async; as contador) {
+              @if (contador > 0) {
+                <span>🔔 {{ contador }}</span>
+              }
+            }  -->
+            <li class="notif-item">
+                <a [routerLink]="['notificacoes']">
+                    Notificações
+                    @if (notificacaoService.contador$ | async; as contador) {
+                        @if (contador > 0) {
+                            <span class="notif-badge">{{ contador }}</span>
+                        }
+                    }
+                </a>
+            </li>
+            <li><span class="separador">•</span></li>
+            <li class="dropdown">
+                <a href="">Administrador</a>
+                <ul class="dropdown-menu">
+                    <li><a [routerLink]="['dashboard-pedidos']">Dashboard Pedidos</a></li>
+                    <li><a [routerLink]="['dashboard-estoque']">Estoque</a></li>
+                    <li><a [routerLink]="['/admin/notificacoes']">Notificações</a></li>
+                </ul>
+            </li>
+            <li><span class="separador">•</span></li>
+            <li><a [routerLink]="['']"> Sobre </a></li>    
         </ul>
         
     </div>
 
-    <!-- <div class="container_button">        
-        <button [routerLink]="['/']">Painel Admin</button>         
-    </div> -->
 </div>

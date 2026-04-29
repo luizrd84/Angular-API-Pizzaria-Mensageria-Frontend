@@ -1,0 +1,197 @@
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    margin-bottom: 30px;
+}
+
+h2{
+    color: #616161;
+    margin-bottom: 10px;
+}
+
+.titulo {
+  margin-bottom: 20px;
+  margin-top: 20px;
+  text-align: center;
+  color: #616161;
+}
+
+/* container geral */
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* cards com imagem (pizzas e produtos) */
+.item-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+/* imagem pequena */
+.item-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* infos */
+.item-info {
+  flex: 1;
+  color: #616161;
+}
+
+/* ações (botões) */
+.item-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* linha simples */
+.item-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* estoque (tudo em linha) */
+.estoque-linha {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr; /* 50% / 25% / 25% */
+  align-items: center;
+  gap: 10px;
+
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.estoque-linha p:first-child {
+  font-weight: 500;
+}
+
+.estoque-linha p:nth-child(2) {
+  text-align: center;
+}
+
+/* input menor */
+.estoque-linha input {
+  width: 100%;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+/* botão padrão */
+button {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: #175044;
+  color: white;
+  cursor: pointer;
+}
+
+/* botão perigoso */
+button.danger {
+  background-color: #c0392b;
+}
+
+/* botão de adicionar */
+.btn-add {
+  display: block;
+  margin: 10px auto;
+  padding: 10px 20px; 
+  font-size: 16px;
+}
+
+.texto-informativo {
+    margin-bottom: 10px;
+}
+
+hr {
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+
+
+
+
+.cadastrar-novo {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 0 auto;
+  background-color: #fafafa;
+
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* título */
+.cadastrar-novo h3 {
+  margin-bottom: 10px;
+  color: #175044;
+}
+
+/* labels */
+.cadastrar-novo p {
+  margin: 5px 0 2px;
+  font-size: 14px;
+  color: #616161;
+}
+
+/* inputs */
+.cadastrar-novo input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+/* foco */
+.cadastrar-novo input:focus {
+  outline: none;
+  border-color: #175044;
+  box-shadow: 0 0 0 2px rgba(23, 80, 68, 0.1);
+}
+
+/* botão dentro do form */
+.cadastrar-novo .btn-add {
+  margin-top: 15px;
+  width: 50%;
+}
+
+
+
+/* responsividade */
+@media (max-width: 600px) {
+  .item-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .item-acoes {
+    flex-direction: row;
+  }
+}

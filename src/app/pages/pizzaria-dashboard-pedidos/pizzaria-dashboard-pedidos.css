@@ -1,0 +1,251 @@
+body {
+  background: #f5f6fa;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.header {
+  padding: 16px;
+  text-align: center;
+}
+
+.busca {
+  text-align: center;
+}
+
+.busca p {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.busca input {
+  width: 300px;
+  height: 30px;
+  font-size: 17px;
+}
+
+.fundo1 {
+  background-color: white;
+}
+
+.fundo2 {
+  background-color: rgb(240, 240, 240);
+}
+
+.secao-wrapper {
+  width: 100%;
+  padding: 20px 0;
+}
+
+
+
+/* CONTAINER CENTRAL */
+.container {
+  width: 60%;
+  max-width: 1100px;
+  margin: 30px auto;
+}
+
+/* SEÇÕES */
+.secao {
+  margin-bottom: 30px;
+}
+
+.secao h2 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+/* FILTROS */
+.filtros {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* CARD */
+.card-pedido {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* HEADER DO CARD */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.status {
+  background: #eee;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* GRID INFO */
+.grid-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ITENS */
+.itens {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.item-valor {
+  white-space: nowrap;
+  font-weight: bold;
+}
+
+/* VALORES */
+.valores {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.total {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* RADIO */
+.radio-group {
+  display: flex;
+  gap: 10px;
+}
+
+.radio-group input[type="radio"] {
+  display: none;
+}
+
+.radio-group label {
+  padding: 10px 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  background: white;
+  transition: 0.2s;
+  font-size: 14px;
+}
+
+.radio-group label:hover {
+  background: #f0f0f0;
+}
+
+.radio-group input[type="radio"]:checked + label {
+  background: #175044;
+  color: white;
+  border-color: #175044;
+}
+
+.radio-group label:active {
+  transform: scale(0.97);
+}
+
+/* SABORES */
+.sabores-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sabores-label {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sabores-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sabor-tag {
+  padding: 3px 10px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #f9f9f9;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.sabor-tag:hover {
+  background: #f0f0f0;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+  .container {
+    width: 90%;
+  }
+
+  .grid-info {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* AÇÕES */
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.btn {
+  background: #175044;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #175044;
+  border: 1px solid #175044;
+}
+
+@media (max-width: 600px) {
+  .acoes {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}

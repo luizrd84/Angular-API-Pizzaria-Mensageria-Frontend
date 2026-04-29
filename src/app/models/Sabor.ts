@@ -1,5 +1,5 @@
 export interface Sabor {
-  id: string;
+  id?: string;
   sabor: string;
   quantidade: number;
 }

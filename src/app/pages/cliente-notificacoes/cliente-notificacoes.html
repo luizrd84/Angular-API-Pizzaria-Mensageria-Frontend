@@ -1,0 +1,44 @@
+<div class="banner">
+
+    <img src="https://res.cloudinary.com/dv015iiyo/image/upload/v1775755259/Pizzaria_Banner2_wfbqe1.jpg" alt="banner">
+
+</div>
+
+<div class="container"> 
+<div class="titulo">
+    <h1>Notificações dos seus pedidos:</h1>
+</div>
+
+                   
+@for (notificacao of notificacoes; track $index) {
+
+  <div class="notificacao-card"
+       [ngClass]="{'lida': notificacao.mensagemLida, 'nao-lida': !notificacao.mensagemLida}">
+
+    <div class="notificacao-header">        
+        <span class="titulo">{{ notificacao.titulo }}</span>
+
+        <div class="data-group">
+            <span class="data">{{ notificacao.horario | date:'dd/MM/yyyy' }}</span>
+            <span class="hora">{{ notificacao.horario | date:'HH:mm' }}</span>
+        </div>
+    </div>
+
+    <div class="notificacao-body">
+      <p class="mensagem">{{ notificacao.mensagem }}</p>
+    </div>
+
+    <div class="notificacao-footer">
+      <button class="btn deletar" (click)="deletarNotificacao($index)">
+        Deletar
+      </button>
+
+      <button class="btn lido" (click)="marcarComoLida($index)">
+        Marcar como lido
+      </button>
+    </div>
+
+  </div>
+}
+</div>
+
